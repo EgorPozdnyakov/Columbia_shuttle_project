@@ -30,7 +30,7 @@ class Panel:
         self.running = False
         self.closing = False
         self.launch_widgets = []
-        root.title('Columbia STS-1 — управление полётом')
+        root.title('Columbia STS-1 — запись телеметрии')
         root.configure(bg=CANVAS)
         font.nametofont('TkDefaultFont').configure(family='Segoe UI', size=10)
         root.geometry('960x660')
@@ -81,9 +81,8 @@ class Panel:
     def build_controls(self, parent):
         controls = frame(parent, inner_x=14, inner_y=12, fill='x', pady=(12, 11))
         row = frame(controls, fill='x')
-        self.button(row, 'Вывести на орбиту', self.start, 'Action')
-        tk.Label(row, text='Время: 1×', bg=WHITE, fg='#486079').pack(side='left', padx=(14, 6))
-        self.stop_button = self.button(row, 'Остановить', self.stop, 'Stop', padx=(10, 0), idle_only=False)
+        self.button(row, 'Начать запись', self.start, 'Action')
+        self.stop_button = self.button(row, 'Остановить запись', self.stop, 'Stop', padx=(10, 0), idle_only=False)
         self.button(row, 'Результаты', self.results, idle_only=False, side='right')
         self.update_buttons()
 
@@ -129,7 +128,7 @@ class Panel:
     def work(self):
         code = 1
         try:
-            code = self.command('autopilot.mission')
+            code = self.command('telemetry')
         except Exception as exc:
             code = 1
             self.events.put('Ошибка: ' + str(exc))
@@ -146,20 +145,20 @@ class Panel:
             return
         self.running = True
         self.update_buttons()
-        self.status.set('Выполняется…')
+        self.status.set('Запись…')
         threading.Thread(target=self.work, daemon=False).start()
 
     def stop(self):
         if not self.running:
             return
-        # Файл STOP позволяет контроллеру завершить работу с очисткой настроек.
+        # Файл STOP позволяет корректно завершить запись CSV.
         try:
             (BASE / 'STOP').write_text('stop requested by panel', encoding='utf-8')
         except OSError as exc:
             self.append('Не удалось отправить остановку: ' + str(exc))
             return
-        self.status.set('Ожидаю завершения автопилота…')
-        self.append('Отправлена остановка. Поставь KSP на паузу, если аппарат теряет устойчивость.')
+        self.status.set('Останавливаю запись…')
+        self.append('Запрошено завершение записи телеметрии.')
 
     def poll(self):
         # Только этот метод читает очередь; рабочий поток добавляет сообщения.
@@ -170,7 +169,7 @@ class Panel:
             else:  # Поток завершил выполнение.
                 self.running = False
                 self.update_buttons()
-                self.status.set('Орбита подтверждена' if value == 0 else 'Проверь сообщение в журнале')
+                self.status.set('Запись завершена' if value == 0 else 'Проверь сообщение в журнале')
                 if self.closing:
                     self.root.destroy()
                     return

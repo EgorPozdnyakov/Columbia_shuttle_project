@@ -14,7 +14,7 @@ if not errorlevel 1 goto check
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto failed
 :check
-".venv\Scripts\python.exe" -c "import tkinter, panel, autopilot.mission, autopilot.ascent, autopilot.guidance, autopilot.telemetry, model.data, model.physics, model.plots; print('Python and project imports OK')"
+".venv\Scripts\python.exe" -c "import tkinter, panel, telemetry, model.data, model.physics, model.plots; print('Python and project imports OK')"
 if errorlevel 1 goto failed
 if /i "%~1"=="--check" exit /b 0
 if not exist ".venv\Scripts\pythonw.exe" goto failed
