@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+STOP
+# Previous test snapshots (not part of the current project)
+/test_ready/
+/Columbia_test_ready.zip
+
+/Columbia_VARKT.zip

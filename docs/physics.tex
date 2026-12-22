@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=24mm]{geometry}
+\begin{document}
+\section*{Физико-математическая модель полёта шаттла «Колумбия»}
+\noindent Неподвижный Кербин. Уравнения из отчёта, нумерация сохранена.
+\begin{equation}
+r=\sqrt{x^2+y^2},\qquad h=r-R_{\text{К}}
+\tag{1}
+\end{equation}
+\begin{equation}
+V_x=\frac{dx}{dt},\qquad V_y=\frac{dy}{dt},\qquad V=\sqrt{V_x^2+V_y^2}
+\tag{2}
+\end{equation}
+\begin{equation}
+V_{\text{возд}}=V
+\tag{3}
+\end{equation}
+\begin{equation}
+\mathbf{e}_{\text{вверх}}=\left(\frac{x}{r},\frac{y}{r}\right),\qquad \mathbf{e}_{\text{вост}}=\left(\frac{y}{r},-\frac{x}{r}\right)
+\tag{4}
+\end{equation}
+\begin{equation}
+V_{\text{верт}}=\frac{xV_x+yV_y}{r},\qquad V_{\text{гор}}=\frac{yV_x-xV_y}{r}
+\tag{5}
+\end{equation}
+\begin{equation}
+F_{\text{тяж}}=\frac{\mu_{\text{К}}m}{r^2}
+\tag{6}
+\end{equation}
+\begin{equation}
+F_{\text{тяж},x}=-\frac{\mu_{\text{К}}mx}{r^3},\qquad F_{\text{тяж},y}=-\frac{\mu_{\text{К}}my}{r^3}
+\tag{7}
+\end{equation}
+\begin{equation}
+g(r)=\frac{\mu_{\text{К}}}{r^2}
+\tag{8}
+\end{equation}
+\begin{equation}
+m\mathbf{a}=\mathbf{F}_{\text{тяж}}+\mathbf{F}_{\text{тяги}}+\mathbf{F}_{\text{сопр}}+\mathbf{F}_{\text{под}}
+\tag{9}
+\end{equation}
+\begin{equation}
+F_{\text{тяги},i}=I_{\text{уд},i}\,g_{\text{ст}}\,\dot m_i,\qquad F_{\text{тяги}}\approx\sum_i F_{\text{тяги},i}
+\tag{10}
+\end{equation}
+\begin{equation}
+F_{\text{тяги},x}=F_{\text{тяги}}\cos\theta_{\text{тяги}},\qquad F_{\text{тяги},y}=F_{\text{тяги}}\sin\theta_{\text{тяги}}
+\tag{11}
+\end{equation}
+\begin{equation}
+\frac{dm}{dt}=-\sum_i\dot m_i
+\tag{12}
+\end{equation}
+\begin{equation}
+m_{\text{после}}=m_{\text{до}}-m_{\text{отд}}
+\tag{13}
+\end{equation}
+\begin{equation}
+\rho(h)=\rho_0\exp\left(-\frac{h}{H}\right),\qquad 0\le h<h_{\text{атм}}
+\tag{14}
+\end{equation}
+\begin{equation}
+\rho(h)=0,\qquad h\ge h_{\text{атм}}=70\,000\;\text{м}
+\tag{15}
+\end{equation}
+\begin{equation}
+q=\frac{\rho V_{\text{возд}}^2}{2},\qquad F_{\text{сопр}}=qC_{\text{сопр}}S,\qquad F_{\text{под}}=qC_{\text{под}}S
+\tag{16}
+\end{equation}
+\begin{equation}
+F_{\text{сопр},x}=-F_{\text{сопр}}\frac{V_x}{V},\qquad F_{\text{сопр},y}=-F_{\text{сопр}}\frac{V_y}{V}
+\tag{17}
+\end{equation}
+\begin{equation}
+F_{\text{под},x}=-F_{\text{под}}\frac{V_y}{V},\qquad F_{\text{под},y}=F_{\text{под}}\frac{V_x}{V}
+\tag{18}
+\end{equation}
+\begin{equation}
+\frac{dx}{dt}=V_x,\qquad \frac{dy}{dt}=V_y
+\tag{19а}
+\end{equation}
+\begin{equation}
+\frac{dV_x}{dt}=\frac{F_{\text{тяги},x}+F_{\text{сопр},x}+F_{\text{под},x}}{m}-\frac{\mu_{\text{К}}x}{r^3}
+\tag{19б}
+\end{equation}
+\begin{equation}
+\frac{dV_y}{dt}=\frac{F_{\text{тяги},y}+F_{\text{сопр},y}+F_{\text{под},y}}{m}-\frac{\mu_{\text{К}}y}{r^3}
+\tag{19в}
+\end{equation}
+\begin{equation}
+\frac{dm}{dt}=-\sum_i\dot m_i
+\tag{19г}
+\end{equation}
+\begin{equation}
+\begin{gathered}
+t_0=0,\qquad x_0=0,\qquad y_0=R_{\text{К}}+h_0 \\ V_{x,0}=V_{y,0}=0,\qquad m_0=413\,968{,}625\;\text{кг}
+\end{gathered}
+\tag{20}
+\end{equation}
+\begin{equation}
+\mathbf{k}_1=\mathbf{f}(t,\mathbf{z})
+\tag{21а}
+\end{equation}
+\begin{equation}
+\mathbf{k}_2=\mathbf{f}\left(t+\frac{\Delta t}{2},\mathbf{z}+\frac{\Delta t}{2}\mathbf{k}_1\right)
+\tag{21б}
+\end{equation}
+\begin{equation}
+\mathbf{k}_3=\mathbf{f}\left(t+\frac{\Delta t}{2},\mathbf{z}+\frac{\Delta t}{2}\mathbf{k}_2\right)
+\tag{21в}
+\end{equation}
+\begin{equation}
+\mathbf{k}_4=\mathbf{f}(t+\Delta t,\mathbf{z}+\Delta t\,\mathbf{k}_3)
+\tag{21г}
+\end{equation}
+\begin{equation}
+\mathbf{z}_{n+1}=\mathbf{z}_n+\frac{\Delta t}{6}(\mathbf{k}_1+2\mathbf{k}_2+2\mathbf{k}_3+\mathbf{k}_4)
+\tag{22}
+\end{equation}
+\begin{equation}
+V_{\text{кр}}=\sqrt{\frac{\mu_{\text{К}}}{r}},\qquad r=R_{\text{К}}+h
+\tag{23}
+\end{equation}
+\begin{equation}
+h_{\text{пер}}<h_{\text{атм}}=70\,000\;\text{м}
+\tag{24}
+\end{equation}
+\begin{equation}
+\frac{dh}{dt}=\frac{xV_x+yV_y}{r}
+\tag{25}
+\end{equation}
+\begin{equation}
+h=h_{\text{кас}},\qquad \frac{dh}{dt}<0
+\tag{26}
+\end{equation}
+\end{document}

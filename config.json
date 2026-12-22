@@ -1,0 +1,7 @@
+{
+  "host": "127.0.0.1",
+  "port": 50000,
+  "loop_seconds": 0.15,
+  "orbit_ap_m": 110000,
+  "orbit_pe_m": 85000
+}
