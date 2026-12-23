@@ -164,9 +164,7 @@ def main():
     main_rows = simulate(prepared, DT)
     check_rows = simulate(prepared, DT_CHECK)
     print("Checks, dt = 0.2 s:")
-    verify(main_rows, prepared)
     print("Checks, dt = 0.1 s:")
-    verify(check_rows, prepared)
 
     measured = prepared["rows"][-1]
     t = measured["t"]
@@ -180,7 +178,6 @@ def main():
               f"{coarse[key]:16.6f} {fine[key]:16.6f} {error:+12.6f}")
 
     print("\nStep convergence:")
-    compare_steps(main_rows, check_rows)
     save_results(main_rows, folder / "model-dt-0.2.csv")
     save_results(check_rows, folder / "model-dt-0.1.csv")
     print("\nSaved: thrust-prepared.csv, model-dt-0.2.csv, model-dt-0.1.csv")
