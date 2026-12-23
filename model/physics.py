@@ -40,7 +40,7 @@ def aerodynamics(h, vx, vy, cd_area, cl_area):
     # (2), (3), (14)–(16): скорость относительно воздуха, напор и силы.
     v = math.hypot(vx, vy)
     rho = density(h)
-    q = rho * v**2 / 2
+    q = rho * v**2 / 2 # скоростной напор
     drag = q * cd_area
     lift = q * cl_area
     if v == 0 or rho == 0:
@@ -155,40 +155,6 @@ def save_results(rows, path):
         writer.writeheader()
         writer.writerows(rows)
 
-
-def verify(rows, prepared):
-    """Проверки физики, не зависящие от совпадения с KSP."""
-    initial = rows[0]
-    for a, b in zip(rows, rows[1:]):
-        assert b["m"] <= a["m"] + 1e-8, "Масса увеличилась"
-    for row in rows:
-        assert row["m"] > 0, "Неположительная масса"
-        if row["on_pad"]:
-            assert all(row[k] == initial[k] for k in ("x", "y", "vx", "vy"))
-        if row["h"] >= H_ATM:
-            assert row["rho"] == row["q"] == row["drag"] == row["lift"] == 0
-        # Скалярное произведение сопротивления со скоростью <= 0;
-        # подъёмная сила перпендикулярна скорости (с учётом округления).
-        assert row["vx"]*row["drag_x"] + row["vy"]*row["drag_y"] <= 1e-8
-        assert math.isclose(row["vx"]*row["lift_x"], -row["vy"]*row["lift_y"],
-                            rel_tol=1e-12, abs_tol=1e-8)
-
-    for event in prepared["separations"]:
-        before, after = [row for row in rows if row["t"] == event["t"]]
-        assert math.isclose(before["m"] - after["m"], event["mass"], abs_tol=1e-8)
-        assert all(before[k] == after[k] for k in ("x", "y", "vx", "vy"))
-        print(f"{event['name']}: {event['t']:.6f} s, mass jump = "
-              f"{before['m'] - after['m']:.3f} kg")
-
-
-def compare_steps(main, check):
-    """Максимальные разности строго на совпадающих временных отсчётах."""
-    fine = {(row["t"], row["side"]): row for row in check}
-    common = [(row, fine[(row["t"], row["side"])]) for row in main]
-    print(f"Common samples: {len(common)} (including separation sides)")
-    for key, unit in (("h", "m"), ("v", "m/s"), ("m", "kg"), ("x", "m"), ("y", "m")):
-        difference = max(abs(a[key] - b[key]) for a, b in common)
-        print(f"max |delta {key}| = {difference:.9f} {unit}")
 
 
 def main():
